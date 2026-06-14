@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Vidhuja P — Professional Portfolio (Modern Dark Edition)</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg-dark: #07050f;
+    --bg-card: rgba(18, 14, 36, 0.65);
+    --border-glass: rgba(255, 255, 255, 0.08);
+    --border-active: rgba(99, 102, 241, 0.4);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --primary: #6366f1;
+    --primary-glow: rgba(99, 102, 241, 0.15);
+    --secondary: #d946ef;
+    --secondary-glow: rgba(217, 70, 239, 0.15);
+    --accent: #f43f5e;
+    --accent-glow: rgba(244, 63, 94, 0.15);
+    --success: #4139de;
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --radius-sm: 12px;
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-dark);
+    scroll-padding-top: 120px;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.25);
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(99, 102, 241, 0.45);
+  }
+
+  /* ─── BACKGROUND EFFECTS ─── */
+  .bg-glows {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(140px);
+    opacity: 0.35;
+  }
+  .orb-1 {
+    top: -10%;
+    right: -10%;
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+    animation: float-slow 25s infinite alternate;
+  }
+  .orb-2 {
+    bottom: -15%;
+    left: -10%;
+    width: 50vw;
+    height: 50vw;
+    background: radial-gradient(circle, var(--secondary) 0%, transparent 70%);
+    animation: float-slow 30s infinite alternate-reverse;
+  }
+  .orb-3 {
+    top: 40%;
+    left: 20%;
+    width: 35vw;
+    height: 35vw;
+    background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+    opacity: 0.15;
+  }
+
+  @keyframes float-slow {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(50px, 40px) scale(1.1); }
+  }
+
+  /* Grid Overlay */
+  .bg-grid {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image: 
+      linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+    background-size: 50px 50px;
+    mask-image: radial-gradient(ellipse at center, black 60%, transparent 100%);
+    pointer-events: none;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    width: 90%;
+    max-width: 1200px;
+    padding: 12px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(10, 8, 20, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-glass);
+    border-radius: 999px;
+    transition: all 0.3s ease;
+  }
+  nav.scrolled {
+    width: 100%;
+    top: 0;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    background: rgba(7, 5, 15, 0.85);
+  }
+  .nav-logo {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--text-primary);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav-logo span {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+  }
+  .nav-links {
+    display: flex;
+    gap: 1.8rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: all 0.3s ease;
+    padding: 6px 12px;
+    border-radius: 8px;
+  }
+  .nav-links a:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.05);
+  }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 10px 22px;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+  }
+  .nav-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    padding: 120px 8% 60px;
+    position: relative;
+    max-width: 1400px;
+    margin: 0 auto;
+    gap: 40px;
+  }
+  .hero-left {
+    position: relative;
+    z-index: 2;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #a5b4fc;
+    margin-bottom: 24px;
+  }
+  .hero-tag-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 10px var(--success);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0% { transform: scale(0.9); opacity: 0.6; }
+    50% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(0.9); opacity: 0.6; }
+  }
+
+  .hero h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+  .hero h1 span.gradient-text {
+    background: linear-gradient(135deg, var(--primary) 20%, var(--secondary) 80%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero h1 span.accent-italic {
+    font-style: italic;
+    font-weight: 300;
+    font-family: var(--font-sans);
+  }
+
+  .hero-tagline {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    max-width: 580px;
+    margin-bottom: 35px;
+    font-weight: 400;
+  }
+  .hero-tagline strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 40px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--border-glass);
+    max-width: 500px;
+  }
+  .hero-meta-item {
+    display: flex;
+    flex-direction: column;
+  }
+  .hero-meta-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .hero-meta-val {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--text-primary);
+    color: var(--bg-dark);
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 16px 32px;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(255, 255, 255, 0.15);
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border-glass);
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 16px 32px;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--text-secondary);
+  }
+
+  /* ─── HERO RIGHT: Visual Panel ─── */
+  .hero-right {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+  }
+  .visual-container {
+    position: relative;
+    width: 440px;
+    height: 440px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .visual-globe {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.05) 0%, transparent 70%);
+  }
+
+  /* Interactive Orbital Design */
+  .orbit-container-modern {
+    position: relative;
+    width: 420px;
+    height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .orbit-ring-modern {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px dashed rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ring-inner {
+    width: 240px;
+    height: 240px;
+    animation: rotate-clockwise 40s linear infinite;
+  }
+  .ring-outer {
+    width: 380px;
+    height: 380px;
+    animation: rotate-counter 60s linear infinite;
+  }
+
+  @keyframes rotate-clockwise {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes rotate-counter {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(-360deg); }
+  }
+
+  .orbit-center-node {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 40px rgba(99, 102, 241, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+  }
+  .orbit-center-node .v-letter {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    font-weight: 800;
+    color: white;
+    line-height: 1;
+  }
+  .orbit-center-node .v-subtitle {
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  /* ─── SCROLL INDICATOR ─── */
+  .scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    z-index: 2;
+  }
+  .scroll-mouse {
+    width: 24px;
+    height: 40px;
+    border: 2px solid var(--text-muted);
+    border-radius: 20px;
+    position: relative;
+  }
+  .scroll-wheel {
+    width: 4px;
+    height: 8px;
+    background: var(--primary);
+    border-radius: 2px;
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: scroll-wheel-anim 1.6s infinite;
+  }
+  @keyframes scroll-wheel-anim {
+    0% { top: 6px; opacity: 1; }
+    100% { top: 22px; opacity: 0; }
+  }
+
+  /* ─── STATS STRIP ─── */
+  .stats-section {
+    padding: 0 8% 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .stats-grid-modern {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    background: rgba(15, 12, 30, 0.4);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    backdrop-filter: blur(10px);
+  }
+  .stat-card-modern {
+    text-align: center;
+    position: relative;
+  }
+  .stat-card-modern:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 20%;
+    height: 60%;
+    width: 1px;
+    background: var(--border-glass);
+  }
+  .stat-val-modern {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+  .stat-val-modern span {
+    color: var(--secondary);
+  }
+  .stat-lbl-modern {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  /* ─── SECTION STYLING ─── */
+  section {
+    padding: 100px 8%;
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .section-hdr {
+    margin-bottom: 60px;
+    max-width: 600px;
+  }
+  .section-tag {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .section-title-modern {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+  }
+  .section-desc-modern {
+    margin-top: 15px;
+    color: var(--text-secondary);
+    font-size: 1rem;
+  }
+
+  /* ─── ABOUT SECTION ─── */
+  .about-grid-modern {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .about-details p {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+  }
+  .about-table {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 30px;
+  }
+  .about-table-item {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+  }
+  .about-table-lbl {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .about-table-val {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .about-visual-column {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .avatar-card-glow {
+    position: relative;
+    width: 360px;
+    height: 360px;
+    border-radius: var(--radius-lg);
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    padding: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+  }
+  .avatar-container {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(217, 70, 239, 0.1));
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .avatar-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  .avatar-card-glow:hover .avatar-container img {
+    transform: scale(1.05);
+  }
+  .avatar-badge {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    background: rgba(10, 8, 20, 0.75);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-glass);
+    padding: 10px 20px;
+    border-radius: 99px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  }
+
+  /* ─── SKILLS STRIP SECTION ─── */
+  .skills-scroller {
+    margin-top: 40px;
+    overflow: hidden;
+    position: relative;
+    padding: 10px 0;
+  }
+  .skills-slide-track {
+    display: flex;
+    gap: 12px;
+    width: max-content;
+    animation: scroll-left 35s linear infinite;
+  }
+  @keyframes scroll-left {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .skill-badge-modern {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-glass);
+    color: var(--text-primary);
+    padding: 12px 28px;
+    border-radius: 99px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+  }
+  .skill-badge-modern:hover {
+    background: rgba(99, 102, 241, 0.1);
+    border-color: var(--primary);
+    transform: translateY(-2px);
+  }
+
+  /* ─── SESSIONS SECTION ─── */
+  #sessions {
+    background: rgba(10, 8, 24, 0.2);
+  }
+  .sessions-grid-modern {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+  }
+  .session-card-modern {
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .session-card-modern::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-lg);
+    padding: 1.5px;
+    background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.05));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    transition: all 0.4s ease;
+  }
+  .session-card-modern:hover {
+    transform: translateY(-5px);
+    border-color: var(--border-active);
+    box-shadow: 0 20px 40px rgba(99, 102, 241, 0.15);
+    background: rgba(22, 17, 43, 0.8);
+  }
+  .session-card-modern:hover::before {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .card-week-badge {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--primary);
+    background: rgba(99, 102, 241, 0.1);
+    padding: 6px 12px;
+    border-radius: 99px;
+  }
+  .card-action-arrow {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-glass);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    transition: all 0.3s ease;
+  }
+  .session-card-modern:hover .card-action-arrow {
+    background: var(--text-primary);
+    color: var(--bg-dark);
+    transform: rotate(-45deg);
+  }
+  .card-title-modern {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+  }
+  .card-speaker {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .card-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 24px;
+  }
+  .card-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .card-pill {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-glass);
+    color: var(--text-secondary);
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-size: 0.72rem;
+    font-weight: 500;
+  }
+
+  /* ─── JOURNEY SECTION ─── */
+  .timeline-container-modern {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding-left: 30px;
+  }
+  .timeline-container-modern::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--primary), var(--secondary), var(--accent));
+  }
+  .timeline-row-modern {
+    position: relative;
+    padding-bottom: 40px;
+  }
+  .timeline-row-modern:last-child {
+    padding-bottom: 0;
+  }
+  .timeline-node-modern {
+    position: absolute;
+    left: -35px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--bg-dark);
+    border: 3px solid var(--primary);
+    box-shadow: 0 0 10px var(--primary);
+    transition: all 0.3s ease;
+  }
+  .timeline-row-modern:nth-child(even) .timeline-node-modern {
+    border-color: var(--secondary);
+    box-shadow: 0 0 10px var(--secondary);
+  }
+  .timeline-row-modern:hover .timeline-node-modern {
+    transform: scale(1.3);
+  }
+  .timeline-card-modern {
+    background: rgba(255, 255, 255, 0.01);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-md);
+    padding: 24px 30px;
+    transition: all 0.3s ease;
+  }
+  .timeline-card-modern:hover {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+  .timeline-meta-modern {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .timeline-week-lbl {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+  }
+  .timeline-date-lbl {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  .timeline-title-modern {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+  .timeline-title-modern span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+  .timeline-text-modern {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  /* ─── GROWTH & REFLECTIONS ─── */
+  .reflection-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 40px;
+    align-items: flex-start;
+  }
+  .growth-card-main {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(217, 70, 239, 0.15));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .growth-card-main::before {
+    content: '“';
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 10rem;
+    color: rgba(255, 255, 255, 0.05);
+    font-family: serif;
+    line-height: 1;
+  }
+  .growth-quote {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text-primary);
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+  }
+  .growth-author {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    position: relative;
+    z-index: 1;
+  }
+
+  .reflection-grid-modern {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .reflection-box-modern {
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-md);
+    padding: 28px;
+    transition: all 0.3s ease;
+  }
+  .reflection-box-modern:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+    background: rgba(22, 17, 43, 0.6);
+  }
+  .reflection-box-modern h3 {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+  }
+  .reflection-box-modern p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: rgba(4, 3, 10, 0.95);
+    border-top: 1px solid var(--border-glass);
+    padding: 40px 8%;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .footer-logo {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text-primary);
+  }
+  .footer-meta {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .footer-copy {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  /* ─── MODAL OVERLAY ─── */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(7, 5, 15, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-backdrop.active {
+    display: flex;
+  }
+  .modal-wrapper {
+    background: #0f0c1b;
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-lg);
+    max-width: 760px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 40px;
+    position: relative;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+  }
+  .modal-close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-glass);
+    color: var(--text-secondary);
+    cursor: pointer;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+  }
+  .modal-close-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+  }
+  .modal-header-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--primary);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .modal-title-main {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+  .modal-subtitle-meta {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-glass);
+    margin-bottom: 24px;
+  }
+  .modal-section-modern {
+    margin-bottom: 24px;
+  }
+  .modal-section-modern h3 {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .modal-section-modern p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+  .modal-bullet-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .modal-bullet-item {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: var(--radius-sm);
+    padding: 12px 18px;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    border-left: 3px solid var(--primary);
+  }
+  .modal-bullet-item.accent-left {
+    border-left-color: var(--secondary);
+  }
+  .modal-bullet-item.muted-left {
+    border-left-color: var(--text-muted);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .hero {
+      grid-template-columns: 1fr;
+      text-align: center;
+      padding-top: 140px;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .hero-tagline {
+      margin: 0 auto 30px;
+    }
+    .hero-meta {
+      justify-content: center;
+      margin: 0 auto 30px;
+    }
+    .hero-buttons {
+      justify-content: center;
+    }
+    .hero-right {
+      margin-top: 40px;
+    }
+    .about-grid-modern {
+      grid-template-columns: 1fr;
+    }
+    .about-visual-column {
+      order: -1;
+    }
+    .stats-grid-modern {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .stat-card-modern::after {
+      display: none;
+    }
+    .reflection-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    nav {
+      padding: 10px 20px;
+    }
+    .nav-links {
+      display: none; /* simple hidden links for small devices */
+    }
+    .stats-grid-modern {
+      grid-template-columns: 1fr;
+      padding: 24px;
+    }
+    .reflection-grid-modern {
+      grid-template-columns: 1fr;
+    }
+    .modal-wrapper {
+      padding: 24px;
+    }
+  }
+
+  /* ─── ABOUT SKILLS ORBIT ─── */
+  .about-skills-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .about-skills-container {
+    position: relative;
+    width: 440px;
+    height: 440px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1.5rem;
+    overflow: visible;
+  }
+  .orbit-bg-sketch {
+    position: absolute;
+    width: 440px;
+    height: 440px;
+    pointer-events: none;
+    z-index: 1;
+    overflow: visible;
+    animation: bg-spin 120s linear infinite;
+  }
+  @keyframes bg-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .about-orbit-avatar {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-glass);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.15), 0 0 0 8px rgba(99, 102, 241, 0.05);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .about-orbit-avatar:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 35px rgba(99, 102, 241, 0.25), 0 0 0 12px rgba(99, 102, 241, 0.08);
+  }
+  .about-orbit-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 999px;
+  }
+  
+  .orbit-node {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    z-index: 25;
+    transform-origin: center center;
+    animation: about-orbit-spin 40s linear infinite;
+  }
+  
+  .orbit-node-inner {
+    display: inline-block;
+    white-space: nowrap;
+    border-radius: 999px;
+    padding: 9px 20px;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    cursor: pointer;
+  }
+  
+  .orbit-node-inner.warm {
+    border: 1.5px solid var(--secondary);
+    color: var(--text-primary);
+    background: rgba(217, 70, 239, 0.1);
+    backdrop-filter: blur(10px);
+  }
+  .orbit-node-inner.warm:hover {
+    background: var(--secondary);
+    color: white;
+    box-shadow: 0 0 15px var(--secondary);
+  }
+  .orbit-node-inner.cool {
+    border: 1.5px solid var(--primary);
+    color: var(--text-primary);
+    background: rgba(99, 102, 241, 0.1);
+    backdrop-filter: blur(10px);
+  }
+  .orbit-node-inner.cool:hover {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 0 15px var(--primary);
+  }
+  
+  .orbit-node-inner:hover {
+    transform: scale(1.1);
+  }
+  
+  /* Delay and positioning for each node using the negative delay trick */
+  .node-1 { animation-delay: 0s; }
+  .node-2 { animation-delay: -5s; }
+  .node-3 { animation-delay: -10s; }
+  .node-4 { animation-delay: -15s; }
+  .node-5 { animation-delay: -20s; }
+  .node-6 { animation-delay: -25s; }
+  .node-7 { animation-delay: -30s; }
+  .node-8 { animation-delay: -35s; }
+  
+  @keyframes about-orbit-spin {
+    from {
+      transform: translate(-50%, -50%) rotate(0deg) translate(165px) rotate(0deg);
+    }
+    to {
+      transform: translate(-50%, -50%) rotate(360deg) translate(165px) rotate(-360deg);
+    }
+  }
+  
+  .about-skills-container:hover .orbit-node,
+  .about-skills-container:hover .orbit-bg-sketch {
+    animation-play-state: paused;
+  }
+
+  @media (max-width: 520px) {
+    .about-skills-container {
+      transform: scale(0.8);
+      transform-origin: center center;
+      margin: -40px 0;
+    }
+  }
+  @media (max-width: 400px) {
+    .about-skills-container {
+      transform: scale(0.68);
+      transform-origin: center center;
+      margin: -60px 0;
+    }
+  }
+  /* ─── ACKNOWLEDGEMENT BUTTON ─── */
+  .acknowledgement-btn {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translate(-50%, 0);
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    color: white;
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
+    animation: float-slow 3s ease-in-out infinite, glow-pulse 2s infinite;
+    z-index: 15;
+    transition: all 0.3s ease;
+  }
+  .acknowledgement-btn::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid var(--secondary);
+  }
+  @keyframes float-slow {
+    0% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, -8px); }
+    100% { transform: translate(-50%, 0); }
+  }
+  @keyframes glow-pulse {
+    0% { box-shadow: 0 0 10px rgba(99, 102, 241, 0.4); }
+    50% { box-shadow: 0 0 25px rgba(217, 70, 239, 0.6); }
+    100% { box-shadow: 0 0 10px rgba(99, 102, 241, 0.4); }
+  }
+  .acknowledgement-btn:hover {
+    transform: translate(-50%, -4px) scale(1.05) !important;
+    box-shadow: 0 0 30px rgba(217, 70, 239, 0.8) !important;
+  }
+</style>
+</head>
+<body>
+
+<!-- FIXED GLOWS -->
+<div class="bg-glows">
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+  <div class="glow-orb orb-3"></div>
+</div>
+<div class="bg-grid"></div>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <a class="nav-logo" href="#top"><span>VIDHUJA</span> P</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#sessions">Sessions</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#reflection">Growth</a></li>
+  </ul>
+  <a href="#sessions" class="nav-cta">Reflections</a>
+</nav>
+
+<!-- HERO SECTION -->
+<div id="top" class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">
+      <div class="hero-tag-dot"></div>
+      Professional Skills Portfolio
+    </div>
+    <h1>
+      Building Skills <br>
+      <span class="gradient-text">for Success</span>
+    </h1>
+    <p class="hero-tagline">
+      Hi, I'm <strong>Vidhuja P</strong>. 
+      Nine weeks. Nine sessions. Countless lessons. A journey that transformed knowledge into skills and prepared me to communicate effectively, negotiate confidently, lead responsibly, and connect professionally.
+    </p>
+
+
+    <div class="hero-buttons">
+      <a href="#sessions" class="btn-primary">
+        View Reflections
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </a>
+      <a href="#about" class="btn-secondary">About Me</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="about-skills-container" style="margin-top: 0;">
+      <!-- Background sketch & lines -->
+      <svg class="orbit-bg-sketch" viewBox="-200 -200 400 400">
+        <circle cx="0" cy="0" r="100" fill="rgba(99, 102, 241, 0.03)" />
+        <circle cx="0" cy="0" r="110" fill="none" stroke="rgba(99, 102, 241, 0.15)" stroke-width="1.5" stroke-dasharray="350 10 50 15 20 8" transform="rotate(25)" />
+        <circle cx="0" cy="0" r="115" fill="none" stroke="rgba(217, 70, 239, 0.1)" stroke-width="1" stroke-dasharray="100 20 200 10 50 5" transform="rotate(-45)" />
+        <circle cx="0" cy="0" r="140" fill="none" stroke="rgba(99, 102, 241, 0.1)" stroke-width="1" stroke-dasharray="20 10 150 15 80 12" transform="rotate(75)" />
+        <circle cx="0" cy="0" r="170" fill="none" stroke="rgba(244, 63, 94, 0.15)" stroke-width="1.5" stroke-dasharray="300 20 80 10 120 15" transform="rotate(115)" />
+        <circle cx="0" cy="0" r="175" fill="none" stroke="rgba(99, 102, 241, 0.08)" stroke-width="1" stroke-dasharray="40 10 300 25" transform="rotate(-95)" />
+        <polygon points="160,92 -63,173 -182,-32 0,-185 173,-63" fill="none" stroke="rgba(99, 102, 241, 0.05)" stroke-width="1" />
+        <line x1="160" y1="92" x2="-182" y2="-32" stroke="rgba(99, 102, 241, 0.05)" stroke-width="0.8" />
+        <line x1="-63" y1="173" x2="0" y2="-185" stroke="rgba(99, 102, 241, 0.05)" stroke-width="0.8" />
+        <line x1="173" y1="-63" x2="-182" y2="-32" stroke="rgba(99, 102, 241, 0.05)" stroke-width="0.8" />
+        <circle cx="-130" cy="-90" r="3" fill="#d946ef" opacity="0.6" />
+        <circle cx="140" cy="110" r="2.5" fill="#6366f1" opacity="0.7" />
+        <circle cx="-90" cy="140" r="3.5" fill="#f43f5e" opacity="0.5" />
+        <circle cx="110" cy="-130" r="2" fill="#d946ef" opacity="0.8" />
+        <circle cx="30" cy="-160" r="3" fill="#6366f1" opacity="0.6" />
+        <circle cx="-160" cy="40" r="2" fill="#f43f5e" opacity="0.7" />
+        <circle cx="160" cy="-10" r="3" fill="#d946ef" opacity="0.5" />
+      </svg>
+
+      <!-- Central Avatar with the girl -->
+      <div class="about-orbit-avatar">
+        <img src="1.png" alt="Vidhuja P - Who I Am">
+      </div>
+
+      <!-- Orbiting Nodes in Clockwise Circular Arrangement -->
+      <div class="orbit-node node-1">
+        <div class="orbit-node-inner cool">Problem Solving</div>
+      </div>
+      <div class="orbit-node node-2">
+        <div class="orbit-node-inner cool">Adaptability</div>
+      </div>
+      <div class="orbit-node node-3">
+        <div class="orbit-node-inner cool">Critical Thinking</div>
+      </div>
+      <div class="orbit-node node-4">
+        <div class="orbit-node-inner cool">Time Management</div>
+      </div>
+      <div class="orbit-node node-5">
+        <div class="orbit-node-inner warm">Emotional Intelligence</div>
+      </div>
+      <div class="orbit-node node-6">
+        <div class="orbit-node-inner warm">Communication</div>
+      </div>
+      <div class="orbit-node node-7">
+        <div class="orbit-node-inner warm">Teamwork</div>
+      </div>
+      <div class="orbit-node node-8">
+        <div class="orbit-node-inner warm">Leadership</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-mouse">
+      <div class="scroll-wheel"></div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS STRIP -->
+<div class="stats-section">
+  <div class="stats-grid-modern">
+    <div class="stat-card-modern">
+      <div class="stat-val-modern">9<span>+</span></div>
+      <div class="stat-lbl-modern">Interactive Sessions</div>
+    </div>
+    <div class="stat-card-modern">
+      <div class="stat-val-modern">8<span>+</span></div>
+      <div class="stat-lbl-modern">Key Core Competencies</div>
+    </div>
+    <div class="stat-card-modern">
+      <div class="stat-val-modern">6<span>+</span></div>
+      <div class="stat-lbl-modern">Expert Mentors</div>
+    </div>
+    <div class="stat-card-modern">
+      <div class="stat-val-modern">100<span>%</span></div>
+      <div class="stat-lbl-modern">Development & Growth</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT SECTION -->
+<section id="about">
+  <div class="section-hdr">
+    <span class="section-tag">About Me</span>
+    <h2 class="section-title-modern">Who I Am</h2>
+  </div>
+
+  <div class="about-grid-modern">
+    <div class="about-details">
+      <p>
+I am an HND second-year student passionate about technology and personal growth. This portfolio reflects my learning journey through the Professional Skills module — covering portfolios, LinkedIn, emotional intelligence, CV writing, research, meeting management, negotiation, and team leadership.      </p>
+      <p>
+Through these sessions I have grown not just professionally but also personally — learning to balance career ambitions with self-awareness, communication, and interpersonal skills.      </p>
+
+      <div class="about-table">
+        <div class="about-table-item">
+          <div class="about-table-lbl">Module Name</div>
+          <div class="about-table-val">Professional Skills</div>
+        </div>
+        <div class="about-table-item">
+          <div class="about-table-lbl">Semester</div>
+          <div class="about-table-val">2nd Year, 2nd Sem</div>
+        </div>
+        <div class="about-table-item">
+          <div class="about-table-lbl">Student ID</div>
+          <div class="about-table-val">SA24101945</div>
+        </div>
+        <div class="about-table-item">
+          <div class="about-table-lbl">Duration</div>
+          <div class="about-table-val">9 Weeks</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-visual-column">
+      <div style="position: relative; width: 320px; height: 320px; display: flex; justify-content: center; align-items: center; margin-top: -50px;">
+        <!-- Floating Acknowledgement Button -->
+        <button onclick="openAcknowledgementModal()" class="acknowledgement-btn">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="display: block;"><path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z"/></svg>
+          Acknowledgement
+        </button>
+        <img src="1.png" alt="Vidhuja Prahaladhan" style="width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 15px 30px rgba(99, 102, 241, 0.2)); transform: translateY(-25px);" />
+        <div class="avatar-badge" style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); background: rgba(10, 8, 20, 0.75); backdrop-filter: blur(10px); border: 1px solid var(--border-glass); padding: 10px 20px; border-radius: 99px; font-size: 0.8rem; font-weight: 600; color: var(--text-primary); box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); white-space: nowrap;">Vidhuja Prahaladhan</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Marquee Scroller for Skills -->
+  <div class="skills-scroller">
+    <div class="skills-slide-track">
+      <div class="skill-badge-modern">Problem Solving</div>
+      <div class="skill-badge-modern">Adaptability</div>
+      <div class="skill-badge-modern">Critical Thinking</div>
+      <div class="skill-badge-modern">Time Management</div>
+      <div class="skill-badge-modern">Emotional Intelligence</div>
+      <div class="skill-badge-modern">Communication</div>
+      <div class="skill-badge-modern">Teamwork</div>
+      <div class="skill-badge-modern">Leadership</div>
+      <!-- Duplicate for infinite marquee -->
+      <div class="skill-badge-modern">Problem Solving</div>
+      <div class="skill-badge-modern">Adaptability</div>
+      <div class="skill-badge-modern">Critical Thinking</div>
+      <div class="skill-badge-modern">Time Management</div>
+      <div class="skill-badge-modern">Emotional Intelligence</div>
+      <div class="skill-badge-modern">Communication</div>
+      <div class="skill-badge-modern">Teamwork</div>
+      <div class="skill-badge-modern">Leadership</div>
+    </div>
+  </div>
+</section>
+
+<!-- SESSIONS SECTION -->
+<section id="sessions">
+  <div class="section-hdr">
+    <span class="section-tag">What I Learned</span>
+    <h2 class="section-title-modern">Session Reflections</h2>
+    <p class="section-desc-modern">Click any session to read my full reflection, key concepts, and personal insights.</p>
+  </div>
+
+  <div class="sessions-grid-modern" id="cards-container-modern">
+    <!-- Rendered dynamically via JS -->
+  </div>
+</section>
+
+<!-- JOURNEY TIMELINE -->
+<section id="journey">
+  <div class="section-hdr">
+    <span class="section-tag">Week by Week</span>
+    <h2 class="section-title-modern">The Journey</h2>
+    <p class="section-desc-modern">My weekly learning roadmap throughout the semester.</p>
+  </div>
+
+  <div class="timeline-container-modern" id="timeline-container-modern">
+    <!-- Rendered dynamically via JS -->
+  </div>
+</section>
+
+<!-- REFLECTION & GROWTH -->
+<section id="reflection">
+  <div class="section-hdr">
+    <span class="section-tag">Growth Assessment</span>
+    <h2 class="section-title-modern">Personal Transformation</h2>
+    <p class="section-desc-modern">A summary of the core mindsets shifted during this semester.</p>
+  </div>
+
+  <div class="reflection-layout">
+    <div class="growth-card-main">
+      <div class="growth-quote">
+        "A portfolio is not just a collection of documents — it is a strategic tool to showcase your skills, growth, and professional identity."
+      </div>
+      <div class="growth-author">
+        — Week 1 Core Competency Principle
+      </div>
+    </div>
+
+    <div class="reflection-grid-modern">
+      <div class="reflection-box-modern">
+        <h3>What Changed</h3>
+        <p>Before this module I believed success came purely from technical knowledge. These sessions completely changed that view — I now understand that emotional intelligence, negotiation, self-awareness, and effective communication are equally critical to professional success.</p>
+      </div>
+      <div class="reflection-box-modern">
+        <h3>Key Realisation</h3>
+        <p>Professional identity appeared as a recurring theme across every session — from building a portfolio and optimising LinkedIn to conducting meetings and leading teams. How you present yourself matters as much as your skills.</p>
+      </div>
+      <div class="reflection-box-modern">
+        <h3>Most Impactful Session</h3>
+        <p>The Emotional Intelligence session stood out most. I never expected EQ to outperform IQ in career success, but learning about self-regulation, empathy, and social skills showed me how deeply our emotional state affects everything we do professionally.</p>
+      </div>
+      <div class="reflection-box-modern">
+        <h3>Going Forward</h3>
+        <p>I am now focused on building both my technical portfolio and my professional identity — developing my LinkedIn presence, practising interview and negotiation skills, and becoming a stronger, more self-aware team player and future leader.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">VIDHUJA P</div>
+    <div class="footer-meta">SA24101945 &nbsp;·&nbsp; HND 2Y2S &nbsp;·&nbsp; SLIIT</div>
+    <div class="footer-copy">© 2026 Professional Skills. All Rights Reserved.</div>
+  </div>
+</footer>
+
+<!-- INTERACTIVE MODAL BACKDROP -->
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal-wrapper">
+    <button class="modal-close-btn" onclick="closeModernModal()">✕</button>
+    <div id="modal-content-area">
+      <!-- Injected Dynamically -->
+    </div>
+  </div>
+</div>
+
+<script>
+// Scroll navigation styling
+window.addEventListener('scroll', () => {
+  const navbar = document.getElementById('navbar');
+  if (window.scrollY > 40) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+});
+
+// Sessions dataset matching the original completely
+const sessions = [
+  {
+    num: "Week 1", title: "Portfolios", person: "Ms. Chathurika Koswatta", date: "20 Jan",
+    tags: ["Portfolio", "Career Readiness", "Professional Identity"],
+    intro: "This session introduced what a portfolio is, why it matters, and how to build one – both for the professional skills module and for future career use. The key message: a portfolio is not just a collection of work, but a strategic tool to showcase your skills, growth, and professional identity.",
+    keyLearnings: [
+      { subheading: "Definition of a Portfolio", points: ["A portfolio is a collection of your work, achievements, and reflections that demonstrates your skills, progress, and potential."] },
+      { subheading: "Purpose of a Portfolio", points: ["To supplement a CV/resume.", "To prove competence.", "To support job applications, freelancing, promotions, or educational assessments."] },
+      { subheading: "Types of Portfolio", points: ["Personal (creative work, hobbies).", "Career/Dossier (CV, cover letter, references).", "Employment (work samples, evaluations, certificates).", "Assessment (learning progress, assignments, reflections)."] },
+      { subheading: "Key Elements of a Portfolio", points: ["Introduction.", "CV/resume.", "Work samples.", "Achievements.", "Skills.", "Certifications.", "Reflective statements.", "Feedback.", "Future goals."] },
+      { subheading: "Portfolio Format and Reflection", points: ["A portfolio can be Digital (website, PDF, LinkedIn, Behance, GitHub Pages, Google Sites, Wix, WordPress) or a physical binder.", "Reflection is a self-assessment explaining why you included each piece and what you learned.", "This is critical for top marks."] }
+    ],
+    reflection: ["This session helped me understand that a portfolio is not just a collection of documents but a strategic tool to showcase my skills, growth, and professional identity.", "It made me realize the importance of organizing my achievements, work samples, and reflections for future career opportunities.", "I also understood that reflective statements are an essential part of demonstrating my learning and development."],
+    conclusion: ["The session provided valuable knowledge on the purpose and importance of a portfolio.", "It highlighted the different types, key elements, and formats that can be used to build an effective portfolio.", "Overall, it encouraged me to maintain a well-organized portfolio that will support my academic progress and future professional career."]
+  },
+  {
+    num: "Week 2", title: "LinkedIn & Interview Skills", person: "Mr. Darshana Bandara", date: "30 Jan",
+    tags: ["LinkedIn", "CV Writing", "Interviews"],
+    intro: "This session focused on three pillars of professional readiness: LinkedIn profile optimization, ATS-friendly CV writing, and effective interview techniques. The key takeaway: your digital presence and communication skills matter as much as your technical knowledge.",
+    keyLearnings: [
+      { subheading: "LinkedIn as a Digital CV", points: ["Professional photo (plain background, clear face).", "Clear headline & banner.", "Complete About section with your story.", "List relevant skills.", "Use LinkedIn analytics to see who views your profile.", "Engage with content to build network."] },
+      { subheading: "ATS-Friendly CV", points: ["Simple layout (no columns, graphics, or tables).", "Professional fonts (Arial, Calibri, Times New Roman).", "Include a summary/opportunity statement at the top.", "Use standard section headings (Experience, Education, Skills).", "Proofread carefully – no spelling/grammar errors.", "Save as PDF/DOCX (not images)."] },
+      { subheading: "Interview Techniques", points: ["Attitude > Experience – show willingness to learn.", "Basic knowledge of the role/company is acceptable if you show curiosity.", "Clear communication – speak slowly, listen actively.", "Prepare answers for common questions (e.g., 'Tell me about yourself')."] }
+    ],
+    reflection: ["This session helped me understand that my digital presence is as important as my technical knowledge.", "I realized the importance of maintaining a professional LinkedIn profile and preparing an ATS-friendly CV.", "It also showed me that confidence, communication skills, and a willingness to learn play a major role during interviews."],
+    conclusion: ["The session provided valuable knowledge on LinkedIn profile optimization, ATS-friendly CV writing, and interview techniques.", "It highlighted that professional communication and a strong digital profile can improve career opportunities.", "Overall, the session encouraged me to prepare myself professionally for internships and future employment."]
+  },
+  {
+    num: "Week 3", title: "Professional Skills", person: "Ms. Oshani", date: "27 Jan",
+    tags: ["Soft Skills", "Self-Awareness", "Johari Window"],
+    intro: "This session introduced the foundation of professional skills – what they are, why they matter, and how to classify them. It also covered values, beliefs, attitudes, and character as the inner drivers of professional behaviour, and used the Johari Window model to build self-awareness.",
+    keyLearnings: [
+      { subheading: "Professional Skills", points: ["Professional Skills are non-technical, interpersonal abilities (soft/transferable skills) that complement technical knowledge.", "Examples include communication, teamwork, problem-solving, adaptability, time management, and leadership.", "Technical skills alone are not enough for professional success."] },
+      { subheading: "Classification of Workplace Skills", points: ["Technical Skills: specific tools/technologies (e.g., Java, Excel, data analysis).", "Soft Skills: interpersonal & communication (e.g., teamwork, conflict resolution, leadership).", "Transferable Skills: versatile across roles/industries (e.g., problem-solving, critical thinking, project management)."] },
+      { subheading: "Johari Window and Self-Awareness", points: ["Johari Window is a self-awareness model with four quadrants:", "Open Area: known to self & others.", "Blind Area: known to others, not to self.", "Hidden Area: known to self, hidden from others.", "Unknown Area: unknown to both.", "The goal is to grow the Open Area by seeking feedback and sharing about yourself."] }
+    ],
+    reflection: ["This session helped me understand that professional skills are just as important as technical skills.", "It made me realize the importance of my values, beliefs, attitudes, and character in shaping my professional behaviour.", "The Johari Window model encouraged me to seek feedback from others and improve my self-awareness for personal and professional growth."],
+    conclusion: ["The session provided valuable knowledge about professional skills and their importance in the workplace.", "It highlighted the need to develop technical, soft, and transferable skills together with strong values and character.", "Overall, the session encouraged me to improve my self-awareness, communication, teamwork, and professional behaviour for future career success."]
+  },
+  {
+    num: "Week 4", title: "Emotional Intelligence", person: "Ms. Nilusha Ariasena", date: "3 Feb",
+    tags: ["EQ", "Self-Regulation", "Empathy"],
+    intro: "This session introduced Emotional Intelligence (EI/EQ) – the ability to recognise, understand, and manage your own emotions and those of others. The key insight was that EQ can be more important than IQ for career success, leadership, and building strong professional relationships.",
+    keyLearnings: [
+      { subheading: "What is Emotional Intelligence?", points: ["Emotional Intelligence is the ability to perceive, interpret, control, evaluate, and leverage emotions.", "It helps us communicate with and relate to others constructively."] },
+      { subheading: "The 5 Components of Emotional Intelligence", points: ["Self-awareness – recognising your own emotions and their effects.", "Self-regulation – controlling impulses and managing emotional reactions.", "Motivation – pursuing goals with energy and persistence, even through setbacks.", "Empathy – understanding others' emotional states and perspectives.", "Social skills – managing relationships, influencing others, and resolving conflict."] },
+      { subheading: "EQ vs IQ", points: ["IQ measures cognitive ability such as logic, reasoning, and analysis.", "EQ measures emotional and social competence.", "Unlike IQ, EQ can be learned and improved over time with practice."] }
+    ],
+    reflection: ["This session helped me understand that emotional intelligence is just as important as technical knowledge and IQ.", "It made me realize the importance of self-awareness, empathy, and emotional control in building strong relationships and achieving career success.", "The session encouraged me to practice emotion regulation strategies and improve my emotional well-being through continuous self-development."],
+    conclusion: ["The session provided valuable knowledge about Emotional Intelligence and its role in personal and professional success.", "It highlighted the importance of self-awareness, self-regulation, motivation, empathy, and social skills.", "Overall, the session encouraged me to develop my EQ, manage my emotions effectively, and build positive relationships for future career growth."]
+  },
+  {
+    num: "Week 5", title: "CV Writing", person: "Ms. Anuththara Ekenayake", date: "9 Feb",
+    tags: ["CV", "Cover Letter", "Applications"],
+    intro: "This session focused on crafting an effective CV and cover letter – two essential documents for job applications. The key message: a well-structured, tailored, and error-free CV is your first impression on employers and can determine whether you get shortlisted for an interview.",
+    keyLearnings: [
+      { subheading: "What is a CV?", points: ["A comprehensive document summarising your education, work experience, skills, achievements, and qualifications.", "Its purpose is to showcase your suitability for a specific job."] },
+      { subheading: "CV Structure & Formatting", points: ["Clear, organised layout.", "Use headings, bullet points, and white space.", "Professional font (Arial, Calibri, Times New Roman).", "Keep to 1-2 pages (for graduates)."] },
+      { subheading: "Tailoring Your CV", points: ["Research the company and job description.", "Identify keywords and requirements.", "Emphasise relevant skills and experiences.", "Tailored CVs show genuine interest and increase ATS pass rate."] }
+    ],
+    reflection: ["This session helped me understand the importance of a well-structured CV and cover letter in making a positive first impression on potential employers.", "I realized that tailoring my CV to each job description and including quantifiable achievements can significantly improve my chances of getting shortlisted.", "The session also highlighted the importance of proofreading and maintaining a professional format throughout."],
+    conclusion: ["The session provided valuable knowledge about CV writing and cover letter preparation.", "It highlighted the importance of structure, tailoring, and professionalism in job applications.", "Overall, it encouraged me to continuously update and improve my CV to reflect my growing skills and experiences."]
+  },
+  {
+    num: "Week 6", title: "Research Writing", person: "Dr. Janaka Alawathugoda", date: "17 Feb",
+    tags: ["Research", "Academic Writing", "Critical Thinking"],
+    intro: "This session introduced research writing – not just for academics, but as a problem-solving tool. The key message was that research writing involves critical thinking, structured argumentation, and the ability to communicate findings clearly and professionally.",
+    keyLearnings: [
+      { subheading: "What is Research Writing?", points: ["Research writing is a structured process of investigating a topic, analyzing findings, and communicating conclusions.", "It requires critical thinking, source evaluation, and clear argumentation."] },
+      { subheading: "Research Process", points: ["Identify the research question.", "Review existing literature.", "Collect and analyze data.", "Draw conclusions and present findings.", "Cite all sources correctly."] },
+      { subheading: "Academic Integrity", points: ["Always cite your sources to avoid plagiarism.", "Use credible, peer-reviewed sources.", "Paraphrase rather than directly copying text."] }
+    ],
+    reflection: ["This session helped me understand the importance of research writing as a professional skill beyond academics.", "I realized that being able to find, evaluate, and communicate information clearly is essential in any career.", "The session also highlighted the importance of academic integrity and proper citation practices."],
+    conclusion: ["The session provided valuable knowledge about research writing and critical thinking.", "It highlighted the importance of structured argumentation and evidence-based communication.", "Overall, it encouraged me to develop stronger research and analytical skills for my professional development."]
+  },
+  {
+    num: "Week 7", title: "Writing Agendas & Conducting Meetings", person: "Ms. Sathsarani Samarakoon", date: "24 Mar",
+    tags: ["Meetings", "Agenda Writing", "Professional Communication"],
+    intro: "This session focused on writing effective meeting agendas, conducting productive meetings, and understanding key roles. The key takeaway: a well-structured agenda is the foundation of an effective meeting – it sets the purpose, manages time, and ensures all participants are prepared.",
+    keyLearnings: [
+      { subheading: "Purpose of a Meeting Agenda", points: ["Provides structure and focus.", "Sets clear objectives.", "Ensures time management.", "Helps participants prepare in advance."] },
+      { subheading: "Key Roles in a Meeting", points: ["Chairperson: leads and facilitates the meeting.", "Secretary: takes minutes and records decisions.", "Participants: contribute to discussions and decision-making."] },
+      { subheading: "Effective Meeting Conduct", points: ["Start on time and follow the agenda.", "Encourage participation from all members.", "Summarise decisions and assign action points.", "End with clear next steps."] }
+    ],
+    reflection: ["This session helped me understand that meetings are most productive when they are well-planned and structured.", "I realized the importance of a clear agenda in keeping meetings focused and on track.", "The session also highlighted the different roles in a meeting and how each contributes to a successful outcome."],
+    conclusion: ["The session provided valuable knowledge about writing agendas and conducting effective meetings.", "It highlighted the importance of preparation, structure, and clear communication in professional settings.", "Overall, it encouraged me to develop better organizational and communication skills for future workplace situations."]
+  },
+  {
+    num: "Week 8", title: "Types of Negotiation", person: "Ms. Lelani Kandegama", date: "24 Mar",
+    tags: ["Negotiation", "Conflict Resolution", "Communication"],
+    intro: "This session introduced negotiation as a structured professional skill – not just for business deals, but for everyday workplace situations. The key message was that effective negotiation requires preparation, active listening, and the ability to find mutually beneficial solutions.",
+    keyLearnings: [
+      { subheading: "What is Negotiation?", points: ["A process of communication aimed at reaching a mutually acceptable agreement.", "Used in salary discussions, conflict resolution, project planning, and team decisions."] },
+      { subheading: "Types of Negotiation", points: ["Distributive (win-lose): one party gains at the expense of another.", "Integrative (win-win): both parties work together to find a mutually beneficial solution.", "Collaborative: focuses on long-term relationships and shared goals."] },
+      { subheading: "Key Negotiation Skills", points: ["Active listening.", "Clear communication.", "Empathy and understanding the other party's position.", "Knowing your BATNA (Best Alternative To a Negotiated Agreement).", "Staying calm under pressure."] }
+    ],
+    reflection: ["This session helped me understand that negotiation is a skill I will use throughout my career, not just in formal business settings.", "I realized the importance of preparation, active listening, and finding solutions that work for all parties involved.", "The session also helped me understand different negotiation styles and when to use each approach."],
+    conclusion: ["The session provided valuable knowledge about negotiation types, strategies, and key skills.", "It highlighted the importance of effective communication and empathy in reaching successful agreements.", "Overall, it encouraged me to develop stronger negotiation skills for both professional and personal situations."]
+  },
+  {
+    num: "Week 9", title: "Team Leadership Skills", person: "Mr. Suresh Dissanayaka", date: "31 Mar",
+    tags: ["Teamwork", "Leadership", "Conflict Management"],
+    intro: "This session focused on teamwork and team leadership – what makes a team effective, stages of team development, and conflict management. The key message was that good leadership is about empowering others, not just directing them.",
+    keyLearnings: [
+      { subheading: "What Makes a Team Effective?", points: ["Clear goals and shared vision.", "Strong communication and trust.", "Complementary skills and roles.", "Accountability and mutual support."] },
+      { subheading: "Tuckman's Stages of Team Development", points: ["Forming: team comes together, roles are unclear.", "Storming: conflicts emerge as personalities clash.", "Norming: team establishes norms and cooperation improves.", "Performing: team works effectively toward goals.", "Adjourning: team dissolves after achieving objectives."] },
+      { subheading: "Leadership Styles", points: ["Autocratic: leader makes decisions alone.", "Democratic: leader involves the team in decision-making.", "Laissez-faire: leader delegates and allows team autonomy.", "Transformational: leader inspires and motivates the team."] }
+    ],
+    reflection: ["This session helped me understand that teamwork is more than simply working in a group; it is about helping others achieve shared goals.", "I realized the importance of communication, mutual support, leadership, and collaboration in building an effective team.", "The practical activity taught me that creativity, cooperation, and problem-solving are essential for achieving success together."],
+    conclusion: ["The session provided valuable knowledge about teamwork, leadership, and conflict management.", "It highlighted the importance of interpersonal skills, effective communication, and collaboration in achieving common objectives.", "Overall, the session encouraged me to become a supportive team member and develop leadership skills that will benefit me in both academic and professional environments."]
+  }
+];
+
+// Map the images folder assets to each session object programmatically
+sessions[0].images = [
+  'Assets/1-portfolio_1.png',
+  'Assets/1-portfolio_2.png',
+  'Assets/1-portfolio_3.png',
+  'Assets/1-portfolio_4.png',
+  'Assets/1-portfolio_5.png'
+];
+sessions[1].images = [
+  'Assets/2-interview_1.jpeg',
+  'Assets/2-interview_2.png',
+  'Assets/2-interview_3.png',
+  'Assets/2-interview_4.png',
+  'Assets/2-interview_5.png',
+  'Assets/2-interview_6.png'
+];
+sessions[2].images = [
+  'Assets/3-skills_1.jpg',
+  'Assets/3-skills_2.png',
+  'Assets/3-skills_3.png',
+  'Assets/3-skills_4.png'
+];
+sessions[3].images = [
+  'Assets/4-eq_1.jpeg',
+  'Assets/4-eq_2.jpeg',
+  'Assets/4-eq_3.png',
+  'Assets/4-eq_4.webp',
+  'Assets/4-eq_5.webp',
+  'Assets/4-eq_6.webp'
+];
+sessions[4].images = [
+  'Assets/5-cv_1.png',
+  'Assets/5-cv_2.png',
+  'Assets/5-cv_3.png',
+  'Assets/5-cv_4.png'
+];
+sessions[5].images = [
+  'Assets/6-research_1.png',
+  'Assets/6-research_2.webp',
+  'Assets/6-research_3.png',
+  'Assets/6-research_4.png'
+];
+sessions[6].images = [
+  'Assets/7-meeting_1.png',
+  'Assets/7-meeting_2.png',
+  'Assets/7-meeting_3.png',
+  'Assets/7-meeting_4.png'
+];
+sessions[7].images = [
+  'Assets/8-nego_1.png',
+  'Assets/8-nego_2.png',
+  'Assets/8-nego_3.png',
+  'Assets/8-nego_4.jpg'
+];
+sessions[8].images = [
+  'Assets/9-teams_1.png',
+  'Assets/9-teams_2.jpg',
+  'Assets/9-teams_3.jpg',
+  'Assets/9-teams_4.png',
+  'Assets/9-teams_5.jpeg'
+];
+
+// Dynamically Render Session Cards
+const cardsContainer = document.getElementById('cards-container-modern');
+sessions.forEach((s, idx) => {
+  const card = document.createElement('div');
+  card.className = 'session-card-modern';
+  card.setAttribute('onclick', `openModernModal(${idx})`);
+  card.innerHTML = `
+    <div class="card-top">
+      <span class="card-week-badge">${s.num}</span>
+      <div class="card-action-arrow">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </div>
+    </div>
+    <h3 class="card-title-modern">${s.title}</h3>
+    <div class="card-speaker">${s.person} &nbsp;·&nbsp; ${s.date}</div>
+    <p class="card-desc">${s.intro.substring(0, 105)}...</p>
+    <div class="card-pills">
+      ${s.tags.map(tag => `<span class="card-pill">${tag}</span>`).join('')}
+    </div>
+  `;
+  cardsContainer.appendChild(card);
+});
+
+// Dynamically Render Timeline Rows
+const timelineData = [
+  { week: "Week 1", title: "Portfolios", person: "Ms. Chathurika Koswatta", date: "20 Jan", text: "This session introduced what a portfolio is, why it matters, and how to build one – both for the professional skills module and for future career use." },
+  { week: "Week 2", title: "LinkedIn & Interview Skills", person: "Mr. Darshana Bandara", date: "30 Jan", text: "This session focused on three pillars of professional readiness: LinkedIn profile optimization, ATS-friendly CV writing, and effective interview techniques." },
+  { week: "Week 3", title: "Professional Skills", person: "Ms. Oshani", date: "27 Jan", text: "This session introduced the foundation of professional skills – what they are, why they matter, and how to classify them, using the Johari Window for self-awareness." },
+  { week: "Week 4", title: "Emotional Intelligence", person: "Ms. Nilusha Ariasena", date: "3 Feb", text: "This session introduced Emotional Intelligence (EI/EQ) – the ability to recognise, understand, and manage your own emotions and those of others." },
+  { week: "Week 5", title: "CV Writing", person: "Ms. Anuththara Ekenayake", date: "9 Feb", text: "This session focused on crafting an effective CV and cover letter – two essential documents for job applications." },
+  { week: "Week 6", title: "Research Writing", person: "Dr. Janaka Alawathugoda", date: "17 Feb", text: "This session introduced research writing – not just for academics, but as a problem-solving tool." },
+  { week: "Week 7", title: "Writing Agendas & Conducting Meetings", person: "Ms. Sathsarani Samarakoon", date: "24 Mar", text: "This session focused on writing effective meeting agendas, conducting productive meetings, and understanding key roles." },
+  { week: "Week 8", title: "Types of Negotiation", person: "Ms. Lelani Kandegama", date: "24 Mar", text: "This session introduced negotiation as a structured professional skill – not just for business deals, but for everyday workplace situations." },
+  { week: "Week 9", title: "Team Leadership Skills", person: "Mr. Suresh Dissanayaka", date: "31 Mar", text: "This session focused on teamwork and team leadership – what makes a team effective, stages of team development, and conflict management." }
+];
+
+const timelineContainer = document.getElementById('timeline-container-modern');
+timelineData.forEach((t) => {
+  const row = document.createElement('div');
+  row.className = 'timeline-row-modern';
+  row.innerHTML = `
+    <div class="timeline-node-modern"></div>
+    <div class="timeline-card-modern">
+      <div class="timeline-meta-modern">
+        <span class="timeline-week-lbl">${t.week} &nbsp;·&nbsp; ${t.date}</span>
+      </div>
+      <h3 class="timeline-title-modern">${t.title} <span>— ${t.person}</span></h3>
+      <p class="timeline-text-modern">${t.text}</p>
+    </div>
+  `;
+  timelineContainer.appendChild(row);
+});
+
+
+// Modal Actions
+function openModernModal(index) {
+  const s = sessions[index];
+  let learningsHTML = '';
+  
+  s.keyLearnings.forEach(learning => {
+    learningsHTML += `
+      <div style="font-weight:700; font-size:0.9rem; color:var(--text-primary); margin-top:20px; margin-bottom:8px;">📌 ${learning.subheading}</div>
+      <div class="modal-bullet-list">
+        ${learning.points.map(pt => `<div class="modal-bullet-item">${pt}</div>`).join('')}
+      </div>
+    `;
+  });
+
+  const contentArea = document.getElementById('modal-content-area');
+  contentArea.innerHTML = `
+    <div class="modal-header-tag">${s.num}</div>
+    <h2 class="modal-title-main">${s.title}</h2>
+    <div class="modal-subtitle-meta"><strong>Speaker:</strong> ${s.person} &nbsp;·&nbsp; <strong>Session Date:</strong> ${s.date}</div>
+    
+    <div class="modal-section-modern">
+      <h3>🎯 Overview</h3>
+      <p>${s.intro}</p>
+    </div>
+
+    <div class="modal-section-modern">
+      <h3>💡 Key Learnings</h3>
+      ${learningsHTML}
+    </div>
+
+    <div class="modal-section-modern">
+      <h3>💭 Personal Reflection</h3>
+      <div class="modal-bullet-list">
+        ${s.reflection.map(ref => `<div class="modal-bullet-item accent-left">${ref}</div>`).join('')}
+      </div>
+    </div>
+
+    <div class="modal-section-modern">
+      <h3>🏁 Conclusion</h3>
+      <div class="modal-bullet-list">
+        ${s.conclusion.map(con => `<div class="modal-bullet-item muted-left">${con}</div>`).join('')}
+      </div>
+    </div>
+
+    ${s.images && s.images.length > 0 ? `
+    <div class="modal-section-modern">
+      <h3>📸 Memories</h3>
+      <div class="memories-grid-modern" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; margin-top: 15px;">
+        ${s.images.map(imgSrc => `
+          <div class="memory-card" style="border-radius: 8px; overflow: hidden; border: 1px solid var(--border-glass); aspect-ratio: 16/10; cursor: pointer; transition: transform 0.3s ease, border-color 0.3s ease; background: #0a0814;" onclick="expandMemoryImage('${imgSrc}')">
+            <img src="${imgSrc}" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1.0)'" alt="Session Memory" />
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    ` : ''}
+  `;
+  
+  document.getElementById('modal-backdrop').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModernModal() {
+  document.getElementById('modal-backdrop').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function openAcknowledgementModal() {
+  const backdrop = document.getElementById('modal-backdrop');
+  const contentArea = document.getElementById('modal-content-area');
+  
+  contentArea.innerHTML = `
+    <div class="modal-header-tag">Gratitude</div>
+    <h2 class="modal-title-main" style="margin-bottom: 24px;">Acknowledgement</h2>
+    
+    <div style="font-size: 1.02rem; line-height: 1.8; color: var(--text-secondary); text-align: left; display: flex; flex-direction: column; gap: 20px;">
+      <p>
+        I would like to express my sincere appreciation to <strong>Ms. Chathurika Koswatta</strong>, the lecturer in charge of the Professional Skills module, for her dedication, valuable guidance, and continuous encouragement throughout the semester.
+      </p>
+      <p>
+        I am also grateful to all the lecturers, resource persons, and guest speakers who shared their knowledge, practical experiences, and professional insights, which greatly enhanced my learning.
+      </p>
+      <p>
+        My heartfelt thanks go to my classmates and peers for their cooperation, teamwork, and support, creating a positive and engaging learning environment.
+      </p>
+      <p>
+        Finally, I sincerely appreciate the opportunity to participate in this module. The lessons, skills, and experiences I gained have strengthened my confidence, improved my professional competencies, and prepared me for future academic and career opportunities.
+      </p>
+    </div>
+  `;
+  
+  backdrop.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+// Close modal on click outside wrapper
+document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+  if (e.target === document.getElementById('modal-backdrop')) {
+    closeModernModal();
+  }
+});
+
+// Close modal on Escape key
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeModernModal();
+  }
+});
+
+// Lightbox Action Functions
+function expandMemoryImage(imgSrc) {
+  const lightbox = document.getElementById('memory-lightbox');
+  const img = document.getElementById('lightbox-img');
+  img.src = imgSrc;
+  lightbox.style.display = 'flex';
+  setTimeout(() => {
+    lightbox.style.opacity = '1';
+  }, 10);
+}
+
+function closeMemoryLightbox() {
+  const lightbox = document.getElementById('memory-lightbox');
+  lightbox.style.opacity = '0';
+  setTimeout(() => {
+    lightbox.style.display = 'none';
+  }, 300);
+}
+</script>
+
+<!-- MEMORIES LIGHTBOX OVERLAY -->
+<div id="memory-lightbox" class="lightbox-overlay" onclick="closeMemoryLightbox()" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(5, 4, 10, 0.95); z-index: 9999; display: none; justify-content: center; align-items: center; cursor: zoom-out; opacity: 0; transition: opacity 0.3s ease; backdrop-filter: blur(8px);">
+  <img id="lightbox-img" src="" style="max-width: 90%; max-height: 85%; object-fit: contain; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.8); border: 1px solid var(--border-glass);" />
+  <div style="position: absolute; top: 20px; right: 20px; color: white; font-size: 24px; cursor: pointer;">✕</div>
+</div>
+
+</body>
+</html>
